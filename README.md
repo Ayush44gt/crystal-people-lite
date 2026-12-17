@@ -2,7 +2,7 @@
 
 Monthly performance check-ins for a Crystal Group team. Managers score each team member from 1 to 5 on **Output Quality**, **Attendance** and **Teamwork** and explain their scores; employees see their own history and feedback as a timeline. Gemini adds two AI features that work only from real review data: **AI Performance Insights** and an **AI feedback assistant** for managers.
 
-**Live app:** _LIVE_URL_  
+**Live app:** https://crystal-people-lite-nine.vercel.app  
 **Demo password (all accounts):** `Crystal@2026`
 
 | Account | Role | What it shows |

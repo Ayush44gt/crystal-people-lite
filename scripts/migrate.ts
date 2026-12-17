@@ -21,6 +21,7 @@ async function main() {
         version    text primary key,
         applied_at timestamptz not null default now()
       );
+      alter table app_private.schema_migrations enable row level security;
     `);
 
     const applied = new Set(
