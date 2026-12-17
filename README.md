@@ -183,5 +183,6 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## More
 
+- [Technical document & user guide (PDF)](docs/Crystal-People-Technical-Docs-and-User-Guide.pdf): one-page technical overview, illustrated user guide for both roles, and the AI note (source: `docs/guide/guide.html`)
 - [Technical document](docs/TECHNICAL.md): architecture, decisions, database, AI, security
 - [AI note](docs/AI_NOTE.md): why AI is used this way and what I would improve

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crystal People (Lite) — Technical Document &amp; User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 13mm 14mm 14mm; }
+  :root {
+    --ink: #0f172a; --body: #334155; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
+    --brand: #185674; --brand-soft: #eef7fb; --violet: #6d28d9; --violet-soft: #f5f3ff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Inter, -apple-system, 'Segoe UI', sans-serif; color: var(--body); font-size: 8.6pt; line-height: 1.45; }
+  h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: 17pt; font-weight: 700; }
+  h2 { font-size: 10.5pt; font-weight: 650; margin: 9pt 0 3pt; padding-bottom: 2pt; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 9pt; font-weight: 650; margin: 7pt 0 2pt; }
+  p { margin: 0 0 4pt; }
+  ul { margin: 0 0 4pt; padding-left: 12pt; }
+  li { margin: 0 0 1.5pt; }
+  strong { color: var(--ink); font-weight: 600; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 7.6pt; background: #f1f5f9; padding: 0.5pt 3pt; border-radius: 3pt; color: #0f172a; }
+  a { color: var(--brand); text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; margin: 2pt 0 5pt; font-size: 7.9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2.5pt 5pt; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.04em; background: var(--soft); }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; padding-bottom: 6pt; border-bottom: 2px solid var(--brand); margin-bottom: 4pt; }
+  .brand { display: flex; align-items: center; gap: 8pt; }
+  .eyebrow { font-size: 7.4pt; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1pt; }
+  .meta { text-align: right; font-size: 7.6pt; color: var(--muted); line-height: 1.5; }
+  .meta strong { color: var(--ink); }
+  .lede { font-size: 8.9pt; color: var(--body); margin: 5pt 0 2pt; }
+  .cols { columns: 2; column-gap: 14pt; }
+  .cols > * { break-inside: avoid; }
+  .diagram { display: grid; grid-template-columns: 1fr 22pt 1.15fr 22pt 1fr; align-items: center; margin: 4pt 0 3pt; }
+  .box { border: 1px solid var(--line); border-radius: 5pt; padding: 4pt 5pt; background: var(--soft); font-size: 7.3pt; line-height: 1.35; }
+  .box b { display: block; color: var(--ink); font-size: 7.8pt; margin-bottom: 1pt; }
+  .box.ai { background: var(--violet-soft); border-color: #ddd6fe; }
+  .box.db { background: var(--brand-soft); border-color: #aedaea; }
+  .arrow { text-align: center; color: var(--muted); font-size: 9pt; }
+  .stack { display: flex; flex-direction: column; gap: 3pt; }
+  .note { font-size: 7.4pt; color: var(--muted); }
+  .callout { background: var(--brand-soft); border: 1px solid #aedaea; border-radius: 5pt; padding: 5pt 7pt; margin: 4pt 0 6pt; }
+  .callout.ai { background: var(--violet-soft); border-color: #ddd6fe; }
+
+  figure { margin: 4pt 0 7pt; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 5pt; display: block; }
+  figcaption { font-size: 7.3pt; color: var(--muted); margin-top: 2.5pt; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 15pt; margin-bottom: 2.5pt; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0.5pt; width: 10pt; height: 10pt; border-radius: 50%; background: var(--brand); color: white; font-size: 6.4pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .footer { margin-top: 6pt; padding-top: 4pt; border-top: 1px solid var(--line); font-size: 7pt; color: var(--muted); display: flex; justify-content: space-between; }
+  .pill { display: inline-block; padding: 0 4pt; border-radius: 3pt; font-size: 7pt; font-weight: 600; }
+  .up { background: #ecfdf5; color: #047857; } .down { background: #fff1f2; color: #be123c; } .flat { background: #f1f5f9; color: #475569; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 — TECHNICAL DOCUMENT ============================ -->
+<section class="page">
+  <div class="masthead">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#185674"/><path d="M16 6 24 13 16 26 8 13Z" fill="#d5ecf5"/><path d="M16 6 20 13 16 26 12 13Z" fill="#78c0da"/><path d="M8 13h16" stroke="#185674" stroke-width="1.2"/></svg>
+      <div>
+        <div class="eyebrow">Technical document</div>
+        <h1>Crystal People (Lite)</h1>
+      </div>
+    </div>
+    <div class="meta">
+      <strong>Live:</strong> <a href="https://crystal-people-lite-nine.vercel.app">crystal-people-lite-nine.vercel.app</a><br />
+      <strong>Code:</strong> <a href="https://github.com/Ayush44gt/crystal-people-lite">github.com/Ayush44gt/crystal-people-lite</a><br />
+      Ayush Garg · December 2026
+    </div>
+  </div>
+
+  <p class="lede">An internal tool for monthly performance check-ins. A manager scores each of 20 employees from 1 to 5 on <strong>Output Quality</strong>, <strong>Attendance</strong> and <strong>Teamwork</strong> and explains the scores; employees see their own history and feedback as a timeline. Gemini adds two AI features that work only from real review data: <strong>AI Performance Insights</strong> and an <strong>AI feedback assistant</strong> for managers.</p>
+
+  <h2>Architecture</h2>
+  <div class="diagram">
+    <div class="box"><b>React SPA</b>React 19 · TypeScript · Vite · Tailwind · TanStack Query · Recharts. Hosted on Vercel's CDN.</div>
+    <div class="arrow">⇄</div>
+    <div class="stack">
+      <div class="box db"><b>Supabase (Postgres + Auth)</b>Browser queries run as the signed-in user with the public anon key; Row Level Security decides what each row returns.</div>
+      <div class="box"><b>Vercel functions <code>/api/ai/*</code></b>Verify the user's JWT, read reviews <em>as that user</em>, call Gemini, validate output. Gemini key lives only here.</div>
+    </div>
+    <div class="arrow">⇄</div>
+    <div class="box ai"><b>Gemini API</b><code>gemini-3.5-flash-lite</code> (free tier), JSON-schema structured output, low thinking level for speed.</div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Technology choices</h3>
+      <ul>
+        <li><strong>Supabase Auth + RLS instead of hardcoded users in the frontend.</strong> The brief allowed hardcoded users, but then any employee could read everyone's reviews from the browser. Seeded real accounts plus RLS make "employees only see their own data" a database guarantee.</li>
+        <li><strong>Vercel serverless functions</strong> keep the AI key server-side on the same domain as the app (no CORS, no extra service). A small Vite plugin serves the same functions in <code>npm run dev</code>.</li>
+        <li><strong>TanStack Query</strong> for loading, error and retry states and cache invalidation: submitting a review refreshes the dashboard, timeline and insight staleness.</li>
+        <li><strong>Shared TypeScript</strong> (<code>shared/</code>): score maths, month helpers and the API contract are used by both browser and server, so the UI and the AI always agree on numbers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Database design</h3>
+      <ul>
+        <li><code>employees</code>, <code>profiles</code> (auth user → role + employee), <code>reviews</code>, <code>ai_insights</code> (cache).</li>
+        <li><code>reviews</code>: <code>unique(employee_id, review_month)</code> makes duplicates impossible; scores <code>check 1–5</code>; month must be the 1st; comment 20–2000 chars; <code>overall_score</code> is a <strong>generated column</strong>; a trigger blocks future months and protects audit fields.</li>
+        <li>Indexes on <code>(employee_id, review_month)</code> and <code>review_month</code>. Plain-SQL migrations (Supabase-CLI compatible) plus an idempotent seed relative to today's date.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>AI integration</h3>
+      <ul>
+        <li><strong>Code calculates, AI explains.</strong> Trends (least-squares per dimension), month-on-month change, strongest and weakest area and missing months are computed in code and passed to Gemini as facts. The model writes a summary, evidence-backed strengths and improvement areas, trend commentary, 2–4 recommendations and a development plan in a fixed JSON schema.</li>
+        <li>Every claim must cite months, scores or comments; caveats ("single review", "no review for Sep") come from code; with zero reviews the model is never called. Output is validated, then cached with a SHA-256 signature of the source reviews, and the UI flags it as out of date when reviews change.</li>
+        <li><strong>Feedback assistant:</strong> rewrites a manager's rough draft without adding facts and flags where comment and scores disagree. It only fills the text box; nothing is saved by AI.</li>
+        <li>Failures: one retry on 429/5xx, typed errors with Retry buttons, and <code>/api/health</code> lets the UI disable AI controls. The rest of the app works without AI.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Security considerations</h3>
+      <ul>
+        <li>RLS on every table: anonymous users see nothing, employees only their own rows, only managers write reviews. Helper functions are <code>security definer</code> with a pinned <code>search_path</code>.</li>
+        <li>Only the public anon key reaches the browser. The service-role key is used solely for the AI cache (server) and seeding (local). Secrets live in Vercel "Sensitive" env vars and a git-ignored <code>.env.local</code>.</li>
+        <li>AI endpoints verify the JWT, enforce role (assistant is manager-only), validate every input, and treat review text as data to blunt prompt injection.</li>
+        <li>Verified by <code>npm run db:check-rls</code> (15 live checks), 22 unit tests and CI on every push.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PAGE 2 — USER GUIDE: START + MANAGER ============================ -->
+<section class="page">
+  <div class="masthead">
+    <div>
+      <div class="eyebrow">User guide</div>
+      <h1>Using Crystal People</h1>
+    </div>
+    <div class="meta"><a href="https://crystal-people-lite-nine.vercel.app">crystal-people-lite-nine.vercel.app</a><br />Password for every demo account: <strong>Crystal@2026</strong></div>
+  </div>
+
+  <h2>Signing in</h2>
+  <p>Open the app and click any account under <strong>Demo accounts</strong> to sign in instantly (or type the email and password). Managers land on the team dashboard; employees land on their own overview. Use the icon next to your name at the bottom of the sidebar to sign out.</p>
+  <table>
+    <thead><tr><th style="width:30%">Email</th><th style="width:14%">Role</th><th>What it demonstrates</th></tr></thead>
+    <tbody>
+      <tr><td><code>meera@crystalpeople.demo</code></td><td>Manager</td><td>Team of 20; December cycle 9 of 20 done, so there are pending reviews to write</td></tr>
+      <tr><td><code>priya@crystalpeople.demo</code></td><td>Employee</td><td>Clear improvement over six months (2.7 → 4.7)</td></tr>
+      <tr><td><code>karan@crystalpeople.demo</code></td><td>Employee</td><td>Declining scores driven by attendance and missed deadlines</td></tr>
+      <tr><td><code>aarav@</code> · <code>sneha@</code></td><td>Employee</td><td>Consistent high performer · excellent output with teamwork as the growth area</td></tr>
+      <tr><td><code>nikhil@</code> · <code>riya@</code></td><td>Employee</td><td>New joiner with one review · joined this month, no reviews yet (empty states)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>For managers</h2>
+  <figure>
+    <img src="img/01-manager-dashboard.jpg" alt="Manager dashboard" />
+    <figcaption><strong>Dashboard.</strong> Pick the review month (top right) to see total employees, reviews completed, pending reviews and the average team score with its change from last month, plus the six-month team trend and a pending list with one-click <em>Review</em> buttons. The <em>Employee performance overview</em> below can be filtered to <em>Pending</em> or <em>Needs attention</em> (latest score under 3.0 or a drop of 0.3+).</figcaption>
+  </figure>
+
+  <h3>Writing a monthly review</h3>
+  <ol class="steps">
+    <li>Click <strong>New review</strong> (sidebar or dashboard) or <strong>Review</strong> next to a pending person. Choose the employee and month; their previous review appears on the right for consistency.</li>
+    <li>Score <strong>Output Quality</strong>, <strong>Attendance</strong> and <strong>Teamwork</strong> from 1 (needs significant improvement) to 5 (outstanding). The overall score updates live.</li>
+    <li>Write rough notes in <strong>Feedback</strong> (20+ characters), then optionally click <strong>Improve with AI</strong> (see next page).</li>
+    <li>Click <strong>Submit review</strong>. The employee sees it on their timeline immediately.</li>
+  </ol>
+  <p class="note">Each person can have only one review per month. If one already exists, the form says so and links to <em>Edit that review</em>. Future months, and months before someone joined, can't be reviewed.</p>
+</section>
+
+<!-- ============================ PAGE 3 — USER GUIDE: AI + EMPLOYEE ============================ -->
+<section class="page">
+  <h2 style="margin-top:0">AI feedback assistant</h2>
+  <figure>
+    <img src="img/02-review-form-ai.jpg" alt="AI feedback assistant suggestion with a consistency flag" />
+    <figcaption>The assistant turns rough notes into clear, constructive feedback addressed to the employee, keeping every point and adding no new facts. <strong>Check before submitting</strong> flags mismatches, here a score of 2 for Attendance with no explanation. Choose <em>Use this version</em> (fills the box, still editable, with <em>Restore my original draft</em>) or <em>Keep my comment</em>. AI never saves or submits anything.</figcaption>
+  </figure>
+
+  <div class="two">
+    <figure>
+      <img src="img/03-employee-detail.jpg" alt="Employee page for a manager" />
+      <figcaption><strong>Team → employee page.</strong> Latest and average score, overall trend, score history chart, latest review, AI insights and the full review history with <em>edit</em> and <em>delete</em> (with confirmation) on every month.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/04-ai-insights.jpg" alt="AI Performance Insights panel" />
+      <figcaption><strong>AI Performance Insights.</strong> Summary, score trends, evidence-backed strengths and areas to improve, recommendations for next month and a development plan. Click <em>Generate insights</em> the first time; if reviews change, a yellow banner offers <em>Update insights</em>.</figcaption>
+    </figure>
+  </div>
+
+  <h2>For employees</h2>
+  <div class="two">
+    <figure>
+      <img src="img/05-employee-overview.jpg" alt="Employee overview" />
+      <figcaption><strong>Overview.</strong> Your latest overall score and change, average, number of reviews, overall trend, score history by dimension and your manager's latest feedback.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/06-employee-timeline.jpg" alt="Employee review timeline" />
+      <figcaption><strong>Review timeline.</strong> Every month with scores and your manager's comment, marked <span class="pill up">Improved</span> <span class="pill flat">Stable</span> or <span class="pill down">Declined</span> against the month before (newest or oldest first).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ PAGE 4 — GOOD TO KNOW + AI NOTE ============================ -->
+<section class="page">
+  <h2 style="margin-top:0">AI insights for employees</h2>
+  <p><strong>AI insights</strong> (sidebar) shows the same evidence-based analysis your manager sees, built only from your own reviews. You can only ever see your own data: this is enforced by the database, not just hidden in the screens.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li><strong>Improved / Stable / Declined:</strong> overall changes of less than ±0.30 between reviews count as stable; a one-point change in any dimension is shown as up or down. Multi-month trends use a fitted line across all reviews.</li>
+    <li><strong>AI unavailable?</strong> If the free AI quota is busy you'll see a message with <em>Retry</em>; reviews, dashboards and timelines keep working.</li>
+    <li><strong>Phones and tablets:</strong> the sidebar becomes a menu button at the top; tables become lists.</li>
+    <li><strong>Running it yourself:</strong> <code>npm install</code>, copy <code>.env.example</code> to <code>.env.local</code>, <code>npm run db:setup</code>, <code>npm run dev</code>. Full steps in the README.</li>
+  </ul>
+
+  <div class="callout ai" style="margin-top:10pt">
+    <div class="eyebrow" style="color:var(--violet)">Note on AI use</div>
+    <h3 style="margin-top:2pt">Why AI is used this way</h3>
+    <p>Monthly scores are easy to collect and hard to use. After six months a manager has 18 numbers and six comments per person and no time to read them side by side, and rushed comments ("attendance poor, be careful") leave employees unable to act. So the AI does two things the numbers can't: it <strong>reads the history</strong> and it <strong>improves the feedback</strong>.</p>
+    <ul>
+      <li><strong>Code calculates, AI explains.</strong> Trends, deltas and gaps are computed deterministically; the model only explains them and links them to what the manager wrote. That removes the worst failure in a performance tool: an invented number or trend about a real person.</li>
+      <li><strong>Evidence or nothing.</strong> Every strength and improvement area cites months, scores or comments. For a consistent high performer the AI may return no weaknesses rather than invent one, and thin-data caveats come from code.</li>
+      <li><strong>Human in control.</strong> The assistant only suggests; it never writes to the database. Its most useful output is often the consistency check ("Teamwork scored 2 but the comment doesn't say why"), which makes reviews fairer.</li>
+      <li><strong>Same truth for both sides.</strong> Manager and employee see the same analysis from the same access-controlled data, so it supports a conversation instead of creating two stories.</li>
+    </ul>
+    <h3>Value</h3>
+    <p>Managers get a ready briefing for a one-to-one and clearer feedback in seconds; employees get "what's working, what to focus on next month" instead of a list of scores.</p>
+    <h3>With more time I would</h3>
+    <ul>
+      <li>Add an evaluation set of review histories with expected findings, run on every prompt change, plus an automatic check that every cited month and score exists in the data.</li>
+      <li>Add team-level insights for managers (e.g. "attendance dipped across Fleet &amp; Logistics") and nudges for overdue reviews or unexplained low scores.</li>
+      <li>Let employees respond to reviews and track development-plan goals month to month, so the AI can check progress against last month's plan.</li>
+      <li>Stream responses, add per-user rate limits and audit logs, and replace demo accounts with SSO plus an HR-admin role.</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Crystal People (Lite) · Technical document &amp; user guide</span><span>Source: github.com/Ayush44gt/crystal-people-lite</span></div>
+</section>
+
+</body>
+</html>
