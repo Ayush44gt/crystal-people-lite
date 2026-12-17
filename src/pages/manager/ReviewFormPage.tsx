@@ -121,6 +121,8 @@ function ReviewForm({ review, employees, allReviews, initialEmployeeId, initialM
   const overall = complete ? overallScore(scores as Record<DimensionKey, number>) : null;
   const trimmedLength = comment.trim().length;
   const blocked = Boolean(duplicate) || notYetJoined;
+  // Field errors clear as each field is fixed, so this banner disappears with them.
+  const banner = formError ?? (Object.values(errors).some(Boolean) ? 'Please fix the highlighted fields.' : null);
 
   function validate(): Errors {
     const next: Errors = {};
@@ -142,10 +144,7 @@ function ReviewForm({ review, employees, allReviews, initialEmployeeId, initialM
     setFormError(null);
     const found = validate();
     setErrors(found);
-    if (Object.keys(found).length > 0) {
-      setFormError('Please fix the highlighted fields.');
-      return;
-    }
+    if (Object.keys(found).length > 0) return;
     if (blocked) return;
 
     try {
@@ -328,10 +327,10 @@ function ReviewForm({ review, employees, allReviews, initialEmployeeId, initialM
             </Card>
           </fieldset>
 
-          {formError && (
+          {banner && (
             <p role="alert" className="flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
               <AlertCircle className="size-4 shrink-0" aria-hidden />
-              {formError}
+              {banner}
             </p>
           )}
 

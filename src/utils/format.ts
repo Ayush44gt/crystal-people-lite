@@ -6,11 +6,15 @@ export function formatScore(score: number | null | undefined): string {
   return score.toFixed(1);
 }
 
-/** 0.667 → "+0.7", -1 → "−1.0" */
+/**
+ * 0.667 → "+0.67", -1 → "−1", 0.28 → "+0.28". Two decimals so the number never
+ * rounds across the ±0.3 stable threshold and contradicts its badge.
+ */
 export function formatDelta(delta: number): string {
-  const rounded = Math.round(delta * 10) / 10;
-  if (rounded === 0) return '±0.0';
-  return `${rounded > 0 ? '+' : '−'}${Math.abs(rounded).toFixed(1)}`;
+  const rounded = Math.round(delta * 100) / 100;
+  if (rounded === 0) return '±0';
+  const digits = Number.isInteger(rounded) ? 0 : 2;
+  return `${rounded > 0 ? '+' : '−'}${Math.abs(rounded).toFixed(digits)}`;
 }
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

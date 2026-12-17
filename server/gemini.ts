@@ -1,4 +1,4 @@
-import { ApiError, GoogleGenAI, type GenerateContentConfig } from '@google/genai';
+import { ApiError, GoogleGenAI, ThinkingLevel, type GenerateContentConfig } from '@google/genai';
 import { serverEnv } from './env.js';
 import { HttpError } from './http.js';
 
@@ -19,7 +19,8 @@ export function isAiConfigured(): boolean {
 
 /** Keep reasoning short: these are small, well-specified tasks and users are waiting. */
 function thinkingConfig(model: string): GenerateContentConfig['thinkingConfig'] {
-  if (model.startsWith('gemini-2.5-flash')) return { thinkingBudget: 0 };
+  if (model.startsWith('gemini-2.5')) return { thinkingBudget: 0 };
+  if (model.startsWith('gemini-3')) return { thinkingLevel: ThinkingLevel.LOW };
   return undefined;
 }
 

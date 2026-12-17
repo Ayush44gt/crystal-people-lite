@@ -43,7 +43,7 @@ Every team member can sign in as `firstname@crystalpeople.demo`. The login page 
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, React Router 7, TanStack Query, Recharts, Lucide |
 | Database & auth | Supabase (PostgreSQL, Auth, Row Level Security) |
-| AI | Google Gemini (`gemini-2.5-flash` by default) via `@google/genai`, structured JSON output |
+| AI | Google Gemini (`gemini-3.5-flash-lite` by default) via `@google/genai`, structured JSON output |
 | API | Vercel serverless functions (`/api`) in TypeScript |
 | Hosting | Vercel |
 | Quality | Vitest, oxlint, strict TypeScript, GitHub Actions CI |
@@ -141,7 +141,7 @@ The seed is idempotent and **relative to today**: it always creates six months o
 | `VITE_SUPABASE_ANON_KEY` | browser + server | Public anon/publishable key (RLS protects data) |
 | `SUPABASE_SERVICE_ROLE_KEY` | server, seed | Writes the AI cache; seeds users. **Never** prefix with `VITE_` |
 | `GEMINI_API_KEY` | server | Gemini access |
-| `GEMINI_MODEL` | server (optional) | Defaults to `gemini-2.5-flash` |
+| `GEMINI_MODEL` | server (optional) | Defaults to `gemini-3.5-flash-lite` |
 | `DATABASE_URL` | local only | Used by `npm run db:migrate` |
 
 ## Deploying to Vercel
@@ -161,6 +161,7 @@ The seed is idempotent and **relative to today**: it always creates six months o
 | `npm run db:migrate` | Apply new SQL migrations (tracked in `app_private.schema_migrations`) |
 | `npm run db:seed` | Upsert demo accounts, team and review history |
 | `npm run db:setup` | Both of the above |
+| `npm run db:check-rls` | Signs in as anonymous / manager / employee with the public key and verifies 15 RLS and constraint rules against the live database |
 
 ## Security notes
 
@@ -176,7 +177,9 @@ The seed is idempotent and **relative to today**: it always creates six months o
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-Unit tests cover the score/trend maths, month arithmetic, data caveats, cache signatures and validation of AI output. End-to-end flows (both roles, review create/edit/delete, duplicate prevention, RLS isolation, AI insights and comment assistant, mobile layout) were checked manually against the deployed app.
+- **Unit tests** (`npm test`): score and trend maths, month arithmetic, data caveats, cache signatures and validation of AI output.
+- **Live security checks** (`npm run db:check-rls`): anonymous users read nothing; employees read only their own employee row, reviews and profile, and cannot create, edit or delete reviews; duplicates, future months and out-of-range scores are rejected by the database; only the server can write AI insights.
+- **End-to-end** (checked in the browser, locally and on the deployed app): both roles, review create/edit/delete with confirmation, duplicate-month prevention, validation messages, AI comment assistant (apply/undo, consistency flags), AI insights (generate, cache, stale detection, regenerate, empty and single-review cases), role-based redirects, sign-out, and phone-width layouts.
 
 ## More
 

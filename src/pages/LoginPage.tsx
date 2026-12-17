@@ -8,6 +8,7 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Field, Input } from '../components/ui/Field';
 import { homePathFor, useAuth } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { errorMessage } from '../services/errors';
 import type { Role } from '../types';
 
@@ -23,6 +24,7 @@ function safeRedirect(from: unknown, role: Role): string {
 }
 
 export function LoginPage() {
+  useDocumentTitle('Sign in');
   const { state, signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

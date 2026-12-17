@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, History, Minus } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { classifyChange } from '../../../shared/scoring';
+import { classifyChange, overallDelta } from '../../../shared/scoring';
 import { ReviewTimeline } from '../../components/ReviewTimeline';
 import { Card } from '../../components/ui/Card';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -22,7 +22,7 @@ export function MyTimelinePage() {
     const result = { improved: 0, declined: 0, stable: 0 };
     history.forEach((review, i) => {
       if (i === 0) return;
-      result[classifyChange(review.overall_score - history[i - 1].overall_score)] += 1;
+      result[classifyChange(overallDelta(review, history[i - 1]))] += 1;
     });
     return result;
   }, [history]);

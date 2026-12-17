@@ -1,7 +1,7 @@
 // Pure business logic for dashboards. No React, no I/O — easy to test and reuse.
 
 import { monthEnd } from '../../shared/months';
-import { DIMENSIONS, round2, sortByMonth, type DimensionKey } from '../../shared/scoring';
+import { DIMENSIONS, overallDelta, round2, sortByMonth, type DimensionKey } from '../../shared/scoring';
 import type { CachedInsight, Employee, Review, TeamMemberSummary } from '../types';
 
 /** Employees are expected to have a review for every month they were employed in. */
@@ -34,7 +34,7 @@ export function buildTeamSummaries(employees: Employee[], reviews: Review[], mon
       status: monthReview ? 'reviewed' : isEligibleForMonth(employee, month) ? 'pending' : 'not_eligible',
       latestReview,
       previousReview,
-      latestDelta: latestReview && previousReview ? round2(latestReview.overall_score - previousReview.overall_score) : null,
+      latestDelta: latestReview && previousReview ? overallDelta(latestReview, previousReview) : null,
       history,
     };
   });
@@ -111,7 +111,7 @@ export function deltasByReview(reviews: Review[]): Map<string, number | null> {
   const deltas = new Map<string, number | null>();
   for (const history of groupByEmployee(reviews).values()) {
     sortByMonth(history).forEach((review, index, sorted) => {
-      deltas.set(review.id, index === 0 ? null : round2(review.overall_score - sorted[index - 1].overall_score));
+      deltas.set(review.id, index === 0 ? null : overallDelta(review, sorted[index - 1]));
     });
   }
   return deltas;

@@ -48,7 +48,7 @@ export function TrendChart({ data, height = 280, summary }: TrendChartProps) {
     <figure>
       <figcaption className="sr-only">{summary}</figcaption>
       <div style={{ height }} aria-hidden>
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height }}>
           <LineChart data={data} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
             <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
             <XAxis

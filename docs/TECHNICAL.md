@@ -22,7 +22,7 @@ React SPA (Vercel CDN) ──anon key + user JWT──▶ Supabase Postgres (RLS
 | Supabase Auth + RLS rather than "hardcoded users in the frontend" | The brief allows hardcoded users, but then an employee could read anyone's reviews from the browser. Real (seeded) accounts plus RLS make "employees only see their own data" a database guarantee. |
 | Vercel functions for AI | Keeps `GEMINI_API_KEY` server-side; same host as the SPA, so there are no CORS or extra services. |
 | TanStack Query | Loading, error and retry states and cache invalidation (submit a review and the dashboard, timeline and insight staleness all update) without hand-rolled state. |
-| `gemini-2.5-flash` with JSON-schema output | Free tier, fast, and structured output means the UI renders typed sections instead of parsing prose. The model is configurable via `GEMINI_MODEL`. |
+| `gemini-3.5-flash-lite` with JSON-schema output | Free tier, fast, and structured output means the UI renders typed sections instead of parsing prose. The model is configurable via `GEMINI_MODEL`. |
 
 ## Database design
 

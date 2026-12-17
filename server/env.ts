@@ -1,7 +1,7 @@
 // Server-side configuration. The VITE_ fallbacks let the functions reuse the
 // public Supabase URL/anon key that the frontend build already needs.
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 function read(name: string): string | undefined {
   const value = process.env[name]?.trim();

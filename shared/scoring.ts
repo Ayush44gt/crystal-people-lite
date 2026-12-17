@@ -57,9 +57,20 @@ export function overallScore(review: Pick<ScoredReview, DimensionKey>): number {
   return round2((review.output_quality + review.attendance + review.teamwork) / 3);
 }
 
+/**
+ * Change in overall score between two reviews, computed from the raw scores so
+ * two-point gains always read +0.67 (not +0.66 from subtracting rounded values).
+ */
+export function overallDelta(current: Pick<ScoredReview, DimensionKey>, previous: Pick<ScoredReview, DimensionKey>): number {
+  const sum = (r: Pick<ScoredReview, DimensionKey>) => r.output_quality + r.attendance + r.teamwork;
+  return round2((sum(current) - sum(previous)) / 3);
+}
+
 export function classifyChange(delta: number, threshold = STABLE_THRESHOLD): ChangeDirection {
-  if (delta >= threshold) return 'improved';
-  if (delta <= -threshold) return 'declined';
+  // Round first: 4.3 - 4.0 is 0.2999… in floating point and must still count as +0.30.
+  const rounded = round2(delta);
+  if (rounded >= threshold) return 'improved';
+  if (rounded <= -threshold) return 'declined';
   return 'stable';
 }
 
@@ -150,7 +161,7 @@ export function computePerformanceStats(reviews: ScoredReview[]): PerformanceSta
     const latest = sorted[sorted.length - 1];
     const previous = sorted[sorted.length - 2];
     latestChange = {
-      overall: round2(overallScore(latest) - overallScore(previous)),
+      overall: overallDelta(latest, previous),
       dimensions: Object.fromEntries(
         DIMENSIONS.map(({ key }) => [key, latest[key] - previous[key]]),
       ) as Record<DimensionKey, number>,

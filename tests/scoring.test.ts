@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyChange, computePerformanceStats, overallScore, seriesTrend, slope } from '../shared/scoring.js';
+import { classifyChange, computePerformanceStats, overallDelta, overallScore, seriesTrend, slope } from '../shared/scoring.js';
 
 const review = (month: string, oq: number, att: number, tw: number) => ({
   review_month: `2026-${month}-01`,
@@ -15,10 +15,22 @@ describe('overallScore', () => {
   });
 });
 
+describe('overallDelta', () => {
+  it('uses raw scores so equal gains never differ by a rounding cent', () => {
+    expect(overallDelta({ output_quality: 3, attendance: 4, teamwork: 3 }, { output_quality: 3, attendance: 2, teamwork: 3 })).toBe(0.67);
+    expect(overallDelta({ output_quality: 4, attendance: 4, teamwork: 4 }, { output_quality: 3, attendance: 4, teamwork: 3 })).toBe(0.67);
+    expect(overallDelta({ output_quality: 3, attendance: 3, teamwork: 3 }, { output_quality: 3, attendance: 3, teamwork: 3 })).toBe(0);
+  });
+});
+
 describe('classifyChange', () => {
   it('treats small movements as stable', () => {
     expect(classifyChange(0.29)).toBe('stable');
     expect(classifyChange(-0.29)).toBe('stable');
+  });
+  it('is not fooled by floating-point noise at the threshold', () => {
+    expect(classifyChange(4.3 - 4.0)).toBe('improved');
+    expect(classifyChange(3.7 - 4.0)).toBe('declined');
   });
   it('flags a one-point dimension change or a third of a point overall', () => {
     expect(classifyChange(1)).toBe('improved');

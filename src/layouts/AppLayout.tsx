@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Logo } from '../components/Logo';
 import { Avatar } from '../components/ui/Avatar';
 import { ButtonLink } from '../components/ui/Button';
@@ -42,6 +42,7 @@ const NAV: Record<Role, NavItem[]> = {
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const profile = useProfile();
   const { signOut } = useAuth();
+  const navigate = useNavigate();
   const [signingOut, setSigningOut] = useState(false);
 
   return (
@@ -96,6 +97,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             onClick={async () => {
               setSigningOut(true);
               await signOut();
+              // Explicit sign-out: the next person should land on their own home page,
+              // not wherever this session left off.
+              navigate('/login', { replace: true });
             }}
             disabled={signingOut}
             className="rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"

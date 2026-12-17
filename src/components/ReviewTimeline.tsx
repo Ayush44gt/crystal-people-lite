@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, Minus, Quote, Star } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { formatMonthLong } from '../../shared/months';
-import { DIMENSIONS, sortByMonth, type DimensionKey } from '../../shared/scoring';
+import { DIMENSIONS, overallDelta, sortByMonth, type DimensionKey } from '../../shared/scoring';
 import type { Review } from '../types';
 import { cn } from '../utils/cn';
 import { changeDirection, formatDate } from '../utils/format';
@@ -28,7 +28,7 @@ export function ReviewTimeline({ reviews, order, renderActions }: ReviewTimeline
   const ascending = sortByMonth(reviews);
   const entries = ascending.map((review, index) => {
     const previous = index > 0 ? ascending[index - 1] : null;
-    const delta = previous ? review.overall_score - previous.overall_score : null;
+    const delta = previous ? overallDelta(review, previous) : null;
     const dimensionDeltas = previous
       ? (Object.fromEntries(DIMENSIONS.map(({ key }) => [key, review[key] - previous[key]])) as Record<DimensionKey, number>)
       : null;
